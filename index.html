@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Diplom va sertifikatlarni blockchain orqali yaratish, tekshirish va ulash tizimi"
+    />
+    <title>EduCert Chain</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#app" aria-label="EduCert Chain bosh sahifa">
+          <span class="brand-mark">EC</span>
+          <span>
+            <strong>EduCert Chain</strong>
+            <small>Diplom va sertifikat reyestri</small>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="Bo'limlar">
+          <a href="#issue">Yaratish</a>
+          <a href="#verify">Tekshirish</a>
+          <a href="#share">Ulash</a>
+          <a href="#registry">Reyestr</a>
+        </nav>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <img
+          class="hero-photo"
+          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80"
+          alt="Universitet bitiruvchilari"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Web3.js + Solidity + demo ledger</p>
+          <h1 id="hero-title">Diplom haqiqiyligini bir daqiqada tasdiqlang.</h1>
+          <p>
+            Talaba profili, diplom, sertifikat, kurs natijasi va ruxsatlar yagona
+            blockchain reyestrida yuritiladi.
+          </p>
+          <div class="hero-actions">
+            <button id="connect-wallet" class="button primary" type="button">
+              Wallet ulash
+            </button>
+            <button id="demo-reset" class="button light" type="button">
+              Demo ma'lumotni tozalash
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="status-bar" aria-label="Tizim holati">
+        <div>
+          <span>Rejim</span>
+          <strong id="mode-status">Demo Ledger</strong>
+        </div>
+        <div>
+          <span>Wallet</span>
+          <strong id="current-account">Demo account</strong>
+        </div>
+        <div>
+          <span>Tarmoq</span>
+          <strong id="network-status">Offline demo</strong>
+        </div>
+        <div>
+          <span>Kontrakt</span>
+          <strong id="contract-address">Sozlanmagan</strong>
+        </div>
+      </section>
+
+      <div id="app-alert" class="alert" hidden></div>
+
+      <section class="metrics" aria-label="Hisoblagichlar">
+        <div class="metric">
+          <span>Talabalar</span>
+          <strong id="student-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Diplom va sertifikatlar</span>
+          <strong id="credential-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Ulash ruxsatlari</span>
+          <strong id="grant-count">0</strong>
+        </div>
+        <div class="metric">
+          <span>Blockchain yozuvlari</span>
+          <strong id="tx-count">0</strong>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <section class="panel" aria-labelledby="profile-title">
+          <div class="panel-heading">
+            <p>Talaba ma'lumotlari</p>
+            <h2 id="profile-title">Markazsiz profil</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Talaba ID
+              <input id="profile-student-id" type="text" value="STU-2026-001" />
+            </label>
+            <label>
+              Talaba wallet
+              <input id="profile-wallet" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              F.I.Sh.
+              <input id="profile-name" type="text" value="Ali Valiyev" />
+            </label>
+            <label>
+              Yo'nalish
+              <input id="profile-program" type="text" value="Blockchain muhandisligi" />
+            </label>
+            <label class="wide">
+              IPFS CID yoki metadata havolasi
+              <input id="profile-cid" type="text" value="ipfs://bafy-profile-ali-2026" />
+            </label>
+          </div>
+          <button id="register-student" class="button primary" type="button">
+            Profilni blockchain'ga yozish
+          </button>
+          <output id="profile-result" class="output">Profil hali yozilmagan.</output>
+        </section>
+
+        <section id="issue" class="panel" aria-labelledby="issue-title">
+          <div class="panel-heading">
+            <p>Diplom yoki sertifikat</p>
+            <h2 id="issue-title">Yangi hujjat yaratish</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Talaba ID
+              <input id="credential-student-id" type="text" value="STU-2026-001" />
+            </label>
+            <label>
+              Talaba wallet
+              <input id="credential-wallet" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Turi
+              <select id="credential-type">
+                <option value="DIPLOMA">Diplom</option>
+                <option value="CERTIFICATE">Sertifikat</option>
+              </select>
+            </label>
+            <label>
+              Nomi
+              <input id="credential-title" type="text" value="Bakalavr diplomi" />
+            </label>
+            <label>
+              Ta'lim muassasasi
+              <input id="issuer-name" type="text" value="Toshkent Digital University" />
+            </label>
+            <label>
+              Ball
+              <input id="credential-score" type="number" min="0" max="100" value="95" />
+            </label>
+            <label class="wide">
+              IPFS CID yoki fayl hash
+              <input id="credential-cid" type="text" value="ipfs://bafy-diploma-ali-2026" />
+            </label>
+          </div>
+          <button id="issue-credential" class="button primary" type="button">
+            Hujjatni blockchain'ga qo'shish
+          </button>
+          <div class="generated">
+            <span>Credential ID</span>
+            <code id="generated-id">Yaratilganda chiqadi</code>
+            <span>Ma'lumot hash</span>
+            <code id="generated-hash">Yaratilganda chiqadi</code>
+            <button id="copy-generated" class="button secondary" type="button">
+              ID nusxalash
+            </button>
+          </div>
+        </section>
+
+        <section id="verify" class="panel accent" aria-labelledby="verify-title">
+          <div class="panel-heading">
+            <p>Haqiqiylik tekshiruvi</p>
+            <h2 id="verify-title">Diplomni tekshirish</h2>
+          </div>
+          <label>
+            Credential ID
+            <input id="verify-id" type="text" placeholder="0x..." />
+          </label>
+          <button id="verify-credential" class="button primary" type="button">
+            Haqiqiyligini tekshirish
+          </button>
+          <output id="verify-result" class="verify-result">Tekshiruv natijasi shu yerda chiqadi.</output>
+        </section>
+
+        <section class="panel" aria-labelledby="course-title">
+          <div class="panel-heading">
+            <p>Onlayn kurs</p>
+            <h2 id="course-title">Natijani qayd etish</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Talaba ID
+              <input id="course-student-id" type="text" value="STU-2026-001" />
+            </label>
+            <label>
+              Talaba wallet
+              <input id="course-wallet" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Kurs nomi
+              <input id="course-name" type="text" value="Smart contract xavfsizligi" />
+            </label>
+            <label>
+              Platforma
+              <input id="course-provider" type="text" value="EduOnline" />
+            </label>
+            <label>
+              Natija
+              <input id="course-score" type="number" min="0" max="100" value="88" />
+            </label>
+            <label>
+              Metadata CID
+              <input id="course-cid" type="text" value="ipfs://bafy-course-result-001" />
+            </label>
+          </div>
+          <button id="record-course" class="button primary" type="button">
+            Kurs natijasini yozish
+          </button>
+          <output id="course-result" class="output">Kurs natijasi hali yozilmagan.</output>
+        </section>
+
+        <section id="share" class="panel" aria-labelledby="share-title">
+          <div class="panel-heading">
+            <p>Ruxsat boshqaruvi</p>
+            <h2 id="share-title">Ish beruvchi yoki universitetga ochish</h2>
+          </div>
+          <div class="form-grid">
+            <label>
+              Talaba ID
+              <input id="share-student-id" type="text" value="STU-2026-001" />
+            </label>
+            <label>
+              Qabul qiluvchi wallet
+              <input id="viewer-wallet" type="text" placeholder="0x..." />
+            </label>
+            <label>
+              Muddat, kun
+              <input id="share-days" type="number" min="1" value="30" />
+            </label>
+            <label>
+              Maqsad
+              <input id="share-purpose" type="text" value="Ishga qabul tekshiruvi" />
+            </label>
+          </div>
+          <button id="grant-access" class="button primary" type="button">
+            Ruxsat berish
+          </button>
+          <output id="share-result" class="output">Ruxsat hali berilmagan.</output>
+        </section>
+
+        <section id="registry" class="panel registry-panel" aria-labelledby="registry-title">
+          <div class="panel-heading row-heading">
+            <div>
+              <p>Yagona reyestr</p>
+              <h2 id="registry-title">Diplom va sertifikatlar</h2>
+            </div>
+            <button id="refresh-registry" class="button secondary" type="button">
+              Yangilash
+            </button>
+          </div>
+          <label>
+            Qidirish
+            <input id="registry-search" type="search" placeholder="ID, talaba, nom yoki muassasa" />
+          </label>
+          <div id="registry-list" class="registry-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel ledger-panel" aria-labelledby="ledger-title">
+          <div class="panel-heading row-heading">
+            <div>
+              <p>Blockchain jurnali</p>
+              <h2 id="ledger-title">Oxirgi yozuvlar</h2>
+            </div>
+            <button id="export-demo" class="button secondary" type="button">
+              JSON eksport
+            </button>
+          </div>
+          <div id="ledger-list" class="ledger-list" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
